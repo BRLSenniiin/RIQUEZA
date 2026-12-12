@@ -15,6 +15,11 @@ const ARQUIVOS_DO_SITE = [
   'js/home.js',
   'js/inicio-extras.js',
   'js/central-estrategia.js',
+  'js/central/viz.js',
+  'js/central/grade.js',
+  'js/central/cockpit.js',
+  'js/central/planilha-binarias.js',
+  'js/central/financeiro.js',
   'js/menu-lateral.js',
   'js/iniciar.js'
 ]
