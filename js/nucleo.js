@@ -29,14 +29,15 @@ function carregarArquivo(f, depois) {
   s.src = f
   document.body.appendChild(s)
 }
+const PASTA_DIFERENTE = { livros: 'Livros' }   // pasta com nome diferente do id (o GitHub diferencia maiúsculas)
 function garantirAba(portal, aba, depois) {
   const k = portal + '/' + aba
   if (ABAS[k] !== undefined) { depois(true); return }
-  carregarArquivo('paginas/' + portal + '/abas/' + aba + '.js', ok => depois(ok && ABAS[k] !== undefined))
+  carregarArquivo('paginas/' + (PASTA_DIFERENTE[portal] || portal) + '/abas/' + aba + '.js', ok => depois(ok && ABAS[k] !== undefined))
 }
 function garantirPortal(id, depois) {
   if (PAGINAS_DISPONIVEIS.indexOf(id) < 0) { depois(true); return }     // portal simples: não tem arquivos próprios
-  carregarArquivo('paginas/' + id + '/estrutura.js', ok => {
+  carregarArquivo('paginas/' + (PASTA_DIFERENTE[id] || id) + '/estrutura.js', ok => {
     const pg = PAGINAS[id]
     if (!ok || !pg) { depois(false); return }
     const ini = [pg.ativa]

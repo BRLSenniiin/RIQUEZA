@@ -1,11 +1,4 @@
-// ══════════════════════════════════════════════════════════════════════════
-// partes/inicio.js — HTML da página inicial (hero, grade de portais, mapa, filosofia, roteiro)
-// ══════════════════════════════════════════════════════════════════════════
-// QUANDO MEXER: para mudar textos fixos da página inicial. As listas (portais, mapa, passos) vêm de dados/portais.js e dados/home.js.
-// COMO: edite só o texto entre as tags.
-// NÃO use crases (`) nem a sequência ${ dentro do HTML abaixo.
-// ══════════════════════════════════════════════════════════════════════════
-
+// partes/inicio.js — o HTML da página inicial. NÃO use crases nem ${ dentro do HTML.
 const PARTE_INICIO = `    <!-- VIEW: HOME -->
     <div class="view active" id="view-home">
 
@@ -73,5 +66,7 @@ const PARTE_INICIO = `    <!-- VIEW: HOME -->
       </footer>
 
     </div><!-- /view-home -->
+
+    
 
 `

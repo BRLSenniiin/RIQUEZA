@@ -1,11 +1,4 @@
-// ══════════════════════════════════════════════════════════════════════════
-// partes/menu-lateral.js — HTML do menu lateral (barra do topo no celular + menu com a lista de páginas)
-// ══════════════════════════════════════════════════════════════════════════
-// QUANDO MEXER: para acrescentar/remover/renomear um link no menu, ou mudar a ordem dos grupos.
-// COMO: cada página é uma linha <a class="sb-link" data-portal="ID" onclick="openPortalPage('ID')">. O ID é o mesmo de dados/portais.js.
-// NÃO use crases (`) nem a sequência ${ dentro do HTML abaixo: isso quebraria o arquivo.
-// ══════════════════════════════════════════════════════════════════════════
-
+// partes/menu-lateral.js — o HTML do menu lateral. NÃO use crases nem ${ dentro do HTML.
 const PARTE_MENU_LATERAL = `  <!-- ══ BARRA SUPERIOR / FUNDO DA GAVETA (menu) ══ -->
   <div class="sb-topbar" id="sb-topbar">
     <button class="sb-open" id="sb-open" type="button" aria-label="Abrir ou fechar o menu de páginas" aria-controls="sidebar" aria-expanded="false">≡ <span>Menu</span></button>
@@ -79,5 +72,7 @@ const PARTE_MENU_LATERAL = `  <!-- ══ BARRA SUPERIOR / FUNDO DA GAVETA (menu
       <a class="sb-link" data-portal="impressao3d" onclick="openPortalPage('impressao3d')"><span class="sb-emoji">🖨️</span> Impressão 3D</a>
     </nav>
   </aside>
+
+  
 
 `
