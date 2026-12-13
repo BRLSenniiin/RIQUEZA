@@ -1,0 +1,74 @@
+/* ══ central-espacamento.css — respiro e leitura da Central de Estratégia ══
+   QUANDO MEXER: para ajustar espaços, tamanhos de letra e a barra de cima. Carrega depois dos outros estilos da Central.
+   Para voltar ao visual anterior, apague a linha deste arquivo em css/site.css. */
+
+/* textos apagados: o marrom #504030 quase sumia no fundo escuro */
+:is(#jr-view,[class^="jr-ov"],[class^="jr-pal"]){--creamMut:#948469;--creamDim:#bdae8c}
+
+/* barra de cima em duas linhas: áreas em cima, botões de criar embaixo */
+#jr-view .jr-top{position:static;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;margin-bottom:28px;backdrop-filter:none}
+#jr-view .jr-brand{display:none}
+#jr-view .jr-dock{order:0;flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:18px;overflow:visible}
+#jr-view .jr-dk{justify-content:center;gap:10px;min-width:0;padding:15px 10px;border-radius:12px;border-color:rgba(201,152,58,.2);font-family:'Space Grotesk',sans-serif;font-size:15px;letter-spacing:.3px;text-transform:none;color:var(--creamDim)}
+#jr-view .jr-dk.on{border-color:var(--gold);color:var(--goldLt)}
+#jr-view .jr-dk span{display:inline}
+#jr-view .jr-qa{flex-wrap:wrap;gap:12px;margin:0;padding:16px 18px 18px;border-top:1px solid rgba(201,152,58,.18)}
+#jr-view .jr-qb{width:auto;height:44px;padding:0 18px;gap:10px;border-radius:10px;color:var(--cream);font-family:'Space Grotesk',sans-serif;font-size:13px}
+#jr-view .jr-qb::after{content:attr(aria-label);white-space:nowrap}
+#jr-view .jr-qb svg{color:var(--c);flex:none}
+#jr-view .jr-qb.find{width:auto;padding:0 18px;border-radius:10px;margin-left:auto}
+#jr-view .jr-qb kbd{font-size:10px;order:2}
+
+/* mais espaço entre os blocos e dentro deles */
+#jr-view .jr-ctx{padding:16px 18px;margin-bottom:24px}
+#jr-view .jr-grid,#jr-view .jc-grid{gap:26px}
+#jr-view .jr-grid2{gap:26px}
+#jr-view .jr-stackc{gap:26px}
+#jr-view .jr-kpis{gap:18px}
+#jr-view .jr-pn-h{padding:17px 22px}
+#jr-view .jr-pn-b{padding:22px}
+#jr-view .jr-card{padding:24px 26px}
+#jr-view .jc-hero{padding:36px;gap:36px;margin-bottom:26px}
+#jr-view .jr-li{padding-top:12px;padding-bottom:12px}
+#jr-view .jr-actions{gap:14px}
+#jr-view .jr-sub,#jr-view .jr-empty,#jr-view .jr-step{font-size:14px;line-height:1.75}
+
+/* letras miúdas maiores */
+:is(#jr-view,[class^="jr-ov"]) :is(.jr-lbl,.jr-kpi-l,.jr-chart-t,.jr-chip,.jr-dow,.jr-sys-a,.jr-ficha-a,.jr-st,.jr-led-s,.jr-sta-h,.jr-fita-t,.jr-led-l,.jr-ring-l,.jc-ln,.jc-chip small,.jr-qb kbd){font-size:11px;letter-spacing:1px}
+:is(#jr-view,[class^="jr-ov"]) :is(.jr-eyebrow,.jr-pn-t,.jc-eyebrow,.jc-card>header,.jr-more,.jr-li .d,.jr-node b,.jr-seg label,.jr-col-h,.jr-ring-c small){font-size:11px;letter-spacing:1.5px}
+:is(#jr-view,[class^="jr-ov"]) :is(.jr-btn,.jr-btn.sm,.jr-lever,.jr-lever.sm){font-size:11px;letter-spacing:1px}
+#jr-view :is(.jr-kpi-s,.jr-li .t small,.jr-day .n,.jr-day .c,.jr-day .v,.jg-st,.jf-ct,.jf-dl,.jf-lg,.jf-sec-h,.jf-tp,.jg-l th,.jg-h th,.jg-corner,.jg-rh){font-size:12px}
+#jr-view :is(.jr-plc .n,.jr-plc .t,.jr-plc .pv,.jr-plc .rv){font-size:10px}
+
+/* telas médias e celular */
+@media (max-width:1100px){
+  #jr-view .jr-dk{flex-direction:column;gap:7px;font-size:13px}
+}
+@media (max-width:768px){
+  #jr-view .jr-dock{gap:6px;padding:10px}
+  #jr-view .jr-dk{padding:11px 2px;font-size:10.5px;letter-spacing:0}
+  #jr-view .jr-dk.on span{display:inline}
+  #jr-view .jr-qa{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}
+  #jr-view .jr-qb,#jr-view .jr-qb.find{width:100%;height:44px;padding:0 12px;margin:0;justify-content:flex-start;font-size:12.5px}
+  #jr-view .jr-qb.find{grid-column:1/-1;justify-content:center}
+  #jr-view .jr-grid,#jr-view .jc-grid,#jr-view .jr-grid2,#jr-view .jr-stackc{gap:18px}
+  #jr-view .jr-pn-b{padding:16px}
+  #jr-view .jc-hero{padding:22px 18px;gap:20px}
+}
+
+/* os três círculos do Cockpit ficam na mesma linha: em telas até 1500px vão para baixo do patrimônio */
+@media (max-width:1500px){
+  #jr-view .jc-hero{grid-template-columns:1fr}
+}
+
+/* rótulos em dourado escuro: clareados para dar leitura */
+:is(#jr-view,[class^="jr-ov"]) :is(.jr-lbl,.jr-ring-l,.jr-led-l,.jr-sta-h,.jr-fita-t){color:#c2a15c}
+
+/* textos explicativos (js/central/guia.js) */
+#jr-view .jg-area{margin:0 0 24px;padding:2px 0 2px 18px;border-left:3px solid var(--gold);max-width:760px}
+#jr-view .jg-area h3{font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:600;color:var(--cream);margin:0 0 6px}
+#jr-view .jg-area p,#jr-view .jg-txt,#jr-view .jg-bot{font-size:14px;line-height:1.65;color:var(--creamDim)}
+#jr-view .jg-txt{margin:0;padding:14px 22px 0;font-size:13px}
+#jr-view .jg-grade,#jr-view .jf-sec .jg-txt{padding:0 0 12px}
+#jr-view .jg-bot{margin:0;padding:0 18px 16px;font-size:12.5px}
+@media (max-width:768px){#jr-view .jg-bot{padding:0 10px 12px}#jr-view .jg-txt{padding:12px 16px 0}}

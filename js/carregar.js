@@ -20,6 +20,7 @@ const ARQUIVOS_DO_SITE = [
   'js/central/cockpit.js',
   'js/central/planilha-binarias.js',
   'js/central/financeiro.js',
+  'js/central/guia.js',
   'js/menu-lateral.js',
   'js/iniciar.js'
 ]
