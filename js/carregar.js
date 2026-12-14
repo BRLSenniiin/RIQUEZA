@@ -25,7 +25,9 @@ const ARQUIVOS_DO_SITE = [
   'js/sistemas-areas.js',
   'js/sistemas-planilha.js',
   'js/sistemas-ferramentas.js',
+  'js/sistemas-plano.js',
   'js/sistemas-pesquisa.js',
+  'js/sistemas-total.js',
   'js/menu-lateral.js',
   'js/iniciar.js'
 ]

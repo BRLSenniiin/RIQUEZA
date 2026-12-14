@@ -1,7 +1,7 @@
 // js/sistemas-pesquisa.js — Diário de operações, Planilha estatística e Laboratório (Opções binárias), ligados entre si.
 // Campos: 'chave|Rótulo' (texto) · 'chave|Rótulo|A,B' (lista) · '*chave|Rótulo' (texto longo) · '#chave|Rótulo' (número/data/hora pelo tipo).
 (function(){
-  var KEY='sis:binarias:pesquisa:v1', tela='ferr', D, pode, aviso='';
+  var KEY='sis:binarias:pesquisa:v1', tela='plano', D, pode, aviso='';
   var DIARIO=[['Identificação',['data:date|Data','hora:time|Horário','ativo|Ativo','plataforma|Plataforma','est|Estratégia (do laboratório)|@']],
    ['Condições de mercado',['tend|Tendência|Alta,Baixa,Lateral','volat|Volatilidade|Baixa,Média,Alta','regiao|Suporte ou resistência','indic|Indicadores usados','tf|Período gráfico|M1,M5,M15,M30,H1']],
    ['Justificativa',['*porque|Por que viu uma oportunidade?','*condic|Condições presentes','*criterios|Critérios atendidos','*contra|Fatores contrários']],
@@ -84,11 +84,12 @@
     var menu=document.getElementById('sx-menu'),on=menu.querySelector('.on');if(!on||on.dataset.s!=='binarias')return;
     ler();
     var barra=document.createElement('nav');barra.className='ft-barra pq-barra';
-    barra.innerHTML=[['diario','📓','Diário de operações','O que fez e por quê'],['stats','📊','Planilha estatística','Números e comparações'],['lab','🧪','Laboratório de testes','Estratégias à prova'],['ferr','🧰','Ferramentas','Planilha diária, gráfico, horas, notas']].map(function(f){return '<button data-pq="'+f[0]+'" class="'+(f[0]===tela?'on':'')+'"><i>'+f[1]+'</i><b>'+f[2]+'</b><small>'+f[3]+'</small></button>';}).join('');
+    barra.innerHTML=[['plano','📅','Planilha de dias','Meta, feito e somatório'],['diario','📓','Diário de operações','O que fez e por quê'],['stats','📊','Planilha estatística','Números e comparações'],['lab','🧪','Laboratório de testes','Estratégias à prova'],['ferr','🧰','Ferramentas','Planilha diária, gráfico, horas, notas']].map(function(f){return '<button data-pq="'+f[0]+'" class="'+(f[0]===tela?'on':'')+'"><i>'+f[1]+'</i><b>'+f[2]+'</b><small>'+f[3]+'</small></button>';}).join('');
     barra.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;tela=b.dataset.pq;window.renderSistemasPage();document.querySelector('.pq-barra').scrollIntoView({block:'start'});});
     menu.after(barra);
     if(tela==='ferr')return;
     var ft=document.querySelector('.ft-barra:not(.pq-barra)');if(ft)ft.remove();
-    var novo=document.createElement('div');novo.id='sx';novo.className='pq';document.getElementById('sx').replaceWith(novo);montar(novo);
+    var novo=document.createElement('div');novo.id='sx';novo.className=tela==='plano'?'pl':'pq';document.getElementById('sx').replaceWith(novo);
+    if(tela==='plano')window.montarPlano(novo);else montar(novo);
   };
 })();

@@ -122,3 +122,37 @@
 .pq-dist{display:flex;height:20px;border-radius:10px;overflow:hidden;background:#4a4433}.pq-dist i{background:var(--g)}.pq-dist s{background:var(--p)}
 @media (max-width:768px){.pq fieldset{grid-template-columns:1fr}}
 #sx.pq .sx-rola th,#sx.pq .sx-rola td:not(:first-child){white-space:nowrap}#sx.pq .sx-rola td:first-child{min-width:130px}
+
+/* planilha de dias (js/sistemas-plano.js) */
+.ft-barra.pq-barra{grid-template-columns:repeat(5,1fr)}
+#sx.pl .pd-regras{margin-top:20px}
+.pd-barra{height:10px;border-radius:10px;background:#2a261a;margin-top:14px;overflow:hidden}.pd-barra i{display:block;height:100%;background:var(--gold)}
+#sx.pl .pd-tab{min-width:1000px}#sx.pl .pd-tab select{border:0;background:#131108;padding:4px;width:145px;font-size:13px}#sx.pl .pd-tab td input{width:80px}
+#sx.pl .pd-tab thead tr:last-child th:nth-child(2){position:static}#sx.pl .pd-tab tr.futuro td{color:#76694f}
+@media (max-width:1100px){.ft-barra.pq-barra{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:768px){.ft-barra.pq-barra{grid-template-columns:1fr 1fr}#sx.pl .pd-tab tr>*{display:table-cell!important}#sx.pl .pd-tab{min-width:0}
+  #sx.pl .pd-tab tr>:nth-child(2),#sx.pl .pd-tab tr>:nth-child(3),#sx.pl .pd-tab tr>:nth-child(4),#sx.pl .pd-tab tr>:nth-child(5),#sx.pl .pd-tab tr>:nth-child(6){display:none!important}
+  #sx.pl .pd-tab select{width:118px}#sx.pl .pd-tab td input{width:62px}}
+#sx.pl .pd-tab{min-width:880px;font-size:12px}#sx.pl .pd-tab th,#sx.pl .pd-tab td{padding:0 4px}#sx.pl .pd-tab select{width:132px;font-size:12px}#sx.pl .pd-tab td input{width:64px}
+#sx.pl .pd-tab thead tr:last-child th{white-space:normal;line-height:1.2}
+@media (max-width:768px){#sx.pl .pd-tab{min-width:0}#sx.pl .pd-tab select{width:112px}#sx.pl .pd-tab td input{width:56px}}
+@media (max-width:768px){#sx.pl .pd-tab tr>:nth-child(10),#sx.pl .pd-tab tr>:nth-child(11){display:none!important}}
+
+/* barra fixa de ganhos (js/sistemas-total.js) */
+#sx-total{position:sticky;top:0;z-index:60;background:#100e08;border-bottom:2px solid var(--gold);box-shadow:0 8px 24px rgba(0,0,0,.5);color:#bdae8c;font:13px 'Space Grotesk',sans-serif}
+.gt-linha{display:flex;align-items:center;gap:32px;padding:10px 48px}.gt-linha span{display:block;font-size:11px;color:#c2a15c}.gt-linha span::first-letter{text-transform:uppercase}
+.gt-linha b{font:700 22px 'Cormorant Garamond',serif;color:#6fe3bd;white-space:nowrap}.gt-total b{font-size:30px}#sx-total .p{color:#ff8d7e}#sx-total .g{color:#6fe3bd}
+#sx-total button,.gt-bk label{background:transparent;border:1px solid rgba(201,152,58,.4);border-radius:8px;color:#f0e8d0;padding:9px 14px;font:13px 'Space Grotesk',sans-serif;cursor:pointer}
+.gt-linha button{margin-left:auto}#sx-total .gt-linha button,#sx-total form button{background:var(--gold);color:#14120c;font-weight:700}
+.gt-painel{max-height:60vh;overflow:auto;padding:6px 48px 18px;border-top:1px solid #35301f}
+.gt-painel form{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:12px;align-items:end;margin-top:10px}.gt-painel label{display:flex;flex-direction:column;gap:5px;color:#c2a15c;min-width:0}
+.gt-painel input,.gt-painel select{width:100%;box-sizing:border-box;background:#0b0a06;border:1px solid rgba(201,152,58,.3);border-radius:8px;color:#f0e8d0;padding:10px;font:14px 'Space Grotesk',sans-serif;color-scheme:dark}
+.gt-painel h4{margin:16px 0 6px;color:#f0e8d0;font:600 19px 'Cormorant Garamond',serif}.gt-painel table{width:100%;border-collapse:collapse}.gt-painel th,.gt-painel td{text-align:left;padding:7px 6px;border-bottom:1px solid #2a261a}
+.gt-item{display:grid;grid-template-columns:90px 1fr auto auto;gap:10px;align-items:center;border-bottom:1px solid #2a261a;padding:5px 0}.gt-item p{margin:0}.gt-dica{color:#948469;margin:8px 0 0}
+.gt-bk{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.gt-bk input{display:none}
+#portal-page-content #sx-menu,#portal-page-content .ft-barra{scroll-margin-top:calc(var(--gt-alt,70px) + 10px)}
+@media (max-width:768px){#sx-total{top:var(--gt-topo,0px)}.gt-linha{gap:14px;padding:8px 14px}.gt-linha b{font-size:17px}.gt-total b{font-size:21px}.gt-linha button{padding:8px 10px!important}
+  .gt-painel{padding:6px 14px 16px}.gt-painel form{grid-template-columns:1fr}.gt-item{grid-template-columns:1fr auto auto}.gt-item span{grid-column:1/-1}
+  #portal-page-content #sx-menu,#portal-page-content .ft-barra{scroll-margin-top:calc(var(--gt-alt,60px) + var(--gt-topo,0px) + 10px)}}
+@media (min-width:769px){body.sb-collapsed #sx-total .gt-linha{padding-left:160px}}
+.gt-painel td:not(:first-child){white-space:nowrap}
