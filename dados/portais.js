@@ -692,6 +692,14 @@ const PORTAIS = [
     ]
   },
   {
+    id:'sistemas', emoji:'🧪', name:'Sistemas',
+    desc:'Sistemas de prática para o que você estuda: testar, registrar e medir.',
+    monetize: null,
+    lead:'Onde o que você estuda vira prática.',
+    tags:['Laboratório','Diário','Estatística'],
+    topics:['Opções binárias e mercado financeiro']
+  },
+  {
     id:'estrategia', emoji:'📓', name:'Central de Estratégia',
     desc:'Um sistema único: registros, calendário, estatísticas, notas, aprendizados e ideias ligados aos seus estudos.',
     monetize: null,

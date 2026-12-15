@@ -1,8 +1,8 @@
 // js/sistemas-pesquisa.js — Diário de operações, Planilha estatística e Laboratório (Opções binárias), ligados entre si.
 // Campos: 'chave|Rótulo' (texto) · 'chave|Rótulo|A,B' (lista) · '*chave|Rótulo' (texto longo) · '#chave|Rótulo' (número/data/hora pelo tipo).
 (function(){
-  var KEY='sis:binarias:pesquisa:v1', tela='plano', D, pode, aviso='';
-  var DIARIO=[['Identificação',['data:date|Data','hora:time|Horário','ativo|Ativo','plataforma|Plataforma','est|Estratégia (do laboratório)|@']],
+  var KEY='sis:binarias:pesquisa:v1', tela='oper', D, pode, aviso='';
+  var DIARIO=[['Identificação',['data:date|Data','hora:time|Horário','ativo|Ativo','conta|Conta (só Real entra no Ganho total)|Demo,Real','plataforma|Plataforma','est|Estratégia (do laboratório)|@']],
    ['Condições de mercado',['tend|Tendência|Alta,Baixa,Lateral','volat|Volatilidade|Baixa,Média,Alta','regiao|Suporte ou resistência','indic|Indicadores usados','tf|Período gráfico|M1,M5,M15,M30,H1']],
    ['Justificativa',['*porque|Por que viu uma oportunidade?','*condic|Condições presentes','*criterios|Critérios atendidos','*contra|Fatores contrários']],
    ['Parâmetros',['valor:number|Valor hipotético','payout:number|Retorno (%)','custo:number|Custos','expira|Prazo de expiração','dir|Direção prevista|CALL,PUT']],
@@ -19,7 +19,7 @@
   function pc(a,b){return b?br(100*a/b)+'%':'—';}
   function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
   function ler(){pode=true;D={ops:[],est:[],seq:0};try{var t=localStorage.getItem(KEY);if(t){var x=JSON.parse(t);if(!Array.isArray(x.ops)||!Array.isArray(x.est))throw 0;D=x;}}catch(e){pode=false;aviso='Não consegui ler os dados salvos. Nada será gravado por cima deles.';}}
-  function salvar(){if(!pode)return false;try{localStorage.setItem(KEY,JSON.stringify(D));aviso='';return true;}catch(e){aviso='Sem espaço no navegador: isto não foi gravado. Baixe o backup e apague imagens antigas.';ler();return false;}}
+  function salvar(){if(!pode)return false;try{localStorage.setItem(KEY,JSON.stringify(D));aviso='';window.dispatchEvent(new Event('sis:mudou'));return true;}catch(e){aviso='Sem espaço no navegador: isto não foi gravado. Baixe o backup e apague imagens antigas.';ler();return false;}}
   function cod(e){return e.cod+' v'+e.ver;}
   function campo(def,val){var p=def.split('|'),k=p[0].replace(/^\*/,'').split(':'),longo=p[0][0]==='*',nm=k[0],v=val==null?'':val,c;
     if(p[2]){var o=p[2]==='@'?['Sem estratégia'].concat(D.est.map(cod)):p[2].split(',');c='<select name="'+nm+'">'+o.map(function(x){return '<option'+(x===v?' selected':'')+'>'+h(x)+'</option>';}).join('')+'</select>';}
@@ -38,9 +38,9 @@
   }
   function medir(l){var r={n:l.length,w:0,l:0,g:0,p:0,liq:0,dd:0,seq:0},a=0,pico=0,s=0,pts=[0];
     l.forEach(function(o){var v=lucro(o);if(o.res==='Positivo')r.w++;if(o.res==='Negativo'){r.l++;s++;}else if(o.res==='Positivo')s=0;r.seq=Math.max(r.seq,s);if(v>0)r.g+=v;else r.p-=v;a+=v;pts.push(a);pico=Math.max(pico,a);r.dd=Math.max(r.dd,pico-a);});r.liq=a;r.pts=pts;return r;}
-  function tabela(tit,l,chave){var m={};l.forEach(function(o){[].concat(chave(o)).forEach(function(k){if(k)(m[k]=m[k]||[]).push(o);});});
+  function tabela(tit,l,chave,rev,fmt){var m={};l.forEach(function(o){[].concat(chave(o)).forEach(function(k){if(k)(m[k]=m[k]||[]).push(o);});});
     if(!Object.keys(m).length)return '';
-    return '<section class="sx-bloco"><h4>'+tit+'</h4><div class="sx-rola"><table><tr><th></th><th>Operações</th><th>Acerto</th><th>Expectativa</th><th>Resultado</th></tr>'+Object.keys(m).sort().map(function(k){var r=medir(m[k]);return '<tr><td>'+h(k)+'</td><td>'+r.n+'</td><td>'+pc(r.w,r.n)+'</td><td>'+rs(r.liq/r.n)+'</td><td class="'+(r.liq<0?'p':'g')+'">'+rs(r.liq)+'</td></tr>';}).join('')+'</table></div></section>';}
+    return '<section class="sx-bloco"><h4>'+tit+'</h4><div class="sx-rola"><table><tr><th></th><th>Operações</th><th>Acerto</th><th>Expectativa</th><th>Resultado</th></tr>'+Object.keys(m).sort(function(a,b){return rev?(a<b?1:-1):(a<b?-1:1);}).map(function(k){var r=medir(m[k]);return '<tr><td>'+h(fmt?fmt(k):k)+'</td><td>'+r.n+'</td><td>'+pc(r.w,r.n)+'</td><td>'+rs(r.liq/r.n)+'</td><td class="'+(r.liq<0?'p':'g')+'">'+rs(r.liq)+'</td></tr>';}).join('')+'</table></div></section>';}
   function stats(){var l=ordem();if(!l.length)return '<div class="sx-vazio">Os indicadores aparecem assim que você registrar uma operação no Diário.</div>';
     var r=medir(l),pay=l.reduce(function(s,o){return s+n(o.payout);},0)/r.n,mx=Math.max.apply(null,r.pts),mn=Math.min.apply(null,r.pts),y=function(v){return 150-(v-mn)/((mx-mn)||1)*140;};
     var k=[['Operações',r.n],['Taxa de acerto',pc(r.w,r.n)],['Taxa de erro',pc(r.l,r.n)],['Acerto mínimo p/ empatar',pc(100,100+pay)],['Expectativa por operação',rs(r.liq/r.n)],['Profit factor',r.p?br(r.g/r.p):'—'],['Drawdown máximo',rs(r.dd)],['Perdas seguidas',r.seq],['Resultado líquido',rs(r.liq)]];
@@ -51,6 +51,25 @@
       +tabela('Por estratégia',l,function(o){return o.est;})+tabela('Por ativo',l,function(o){return o.ativo;})+tabela('Por horário',l,function(o){return o.hora.slice(0,2)+'h';})+tabela('Por indicador',l,function(o){return String(o.indic).split(',').map(function(s){return s.trim();});})
       +tabela('Por dia da semana',l,function(o){return dias[new Date(o.data+'T12:00').getDay()];})+tabela('Por timeframe',l,function(o){return o.tf;})+tabela('Por tendência',l,function(o){return o.tend;})+tabela('Por volatilidade',l,function(o){return o.volat;})+tabela('Por mês',l,function(o){return o.data.slice(0,7);})+tabela('Erros cometidos',l,function(o){return o.erro;});
   }
+
+  function seg(d){var x=new Date(d+'T12:00');x.setDate(x.getDate()-(x.getDay()+6)%7);return x.toISOString().slice(0,10);}
+  function brd(d){return d.split('-').reverse().join('/');}
+  function resumoOp(){var l=D.ops;if(!l.length)return '<div class="sx-vazio">Clique em “+ Nova linha” e preencha a primeira operação: os cálculos aparecem aqui.</div>';
+    var r=medir(ordem()),loss=l.reduce(function(s,o){var v=lucro(o);return v<0?s-v:s;},0),hs={};
+    l.forEach(function(o){var k=(o.hora||'00').slice(0,2)+'h';hs[k]=hs[k]||{v:0,n:0};hs[k].v+=lucro(o);hs[k].n++;});
+    var ks=Object.keys(hs).sort(function(a,b){return hs[b].v-hs[a].v;}),fh=function(k){return k?k+' · '+rs(hs[k].v)+' ('+hs[k].n+' op.)':'—';};
+    var k=[['Operações',r.n,''],['Vitórias',r.w,'g'],['Derrotas',r.l,'p'],['Taxa de acerto',pc(r.w,r.n),''],['Lucro líquido',rs(r.liq),r.liq<0?'p':'g'],['Prejuízo acumulado',rs(-loss),loss?'p':''],['Melhor horário',fh(ks[0]),'g'],['Pior horário',ks.length>1?fh(ks[ks.length-1]):'—','p']];
+    return '<div class="sx-kpis">'+k.map(function(x){return '<div class="sx-kpi"><span>'+x[0]+'</span><b class="'+x[2]+'">'+x[1]+'</b></div>';}).join('')+'</div>';}
+  function periodos(){if(!D.ops.length)return '';var l=ordem();
+    return '<div class="op-per">'+tabela('Resultado por dia',l,function(o){return o.data;},1,brd)+tabela('Resultado por semana (início na segunda)',l,function(o){return seg(o.data);},1,function(k){return 'Semana de '+brd(k).slice(0,5);})+tabela('Resultado por mês',l,function(o){return o.data.slice(0,7);},1,function(k){return k.slice(5)+'/'+k.slice(0,4);})+tabela('Desempenho por ativo',l,function(o){return o.ativo;})+tabela('Desempenho por estratégia',l,function(o){return o.est;})+'</div>';}
+  function linhaOp(o,i){var v=lucro(o),c=function(k,t){return '<td><input data-c="'+k+'" type="'+(t||'text')+'" value="'+h(o[k])+'"></td>';};
+    return '<tr data-id="'+h(o.id)+'" class="'+(v>0?'ganho':v<0?'perda':'')+'"><th>'+(i+1)+'</th>'+c('data','date')+c('hora','time')+c('ativo')+'<td><select data-c="dir"><option'+(o.dir==='CALL'?' selected':'')+'>CALL</option><option'+(o.dir==='PUT'?' selected':'')+'>PUT</option></select></td>'+c('expira')+c('valor')+c('payout')
+      +'<td><select data-c="res">'+[['Positivo','Vitória'],['Negativo','Derrota'],['Empate','Empate']].map(function(x){return '<option value="'+x[0]+'"'+(o.res===x[0]?' selected':'')+'>'+x[1]+'</option>';}).join('')+'</select></td><td class="lc">'+rs(v)+'</td>'
+      +'<td><select data-c="est">'+['Sem estratégia'].concat(D.est.map(cod)).map(function(x){return '<option'+(x===o.est?' selected':'')+'>'+h(x)+'</option>';}).join('')+'</select></td>'+'<td><select data-c="conta"><option'+(o.conta==='Real'?' selected':'')+'>Real</option><option'+(o.conta!=='Real'?' selected':'')+'>Demo</option></select></td>'+c('porque')+'<td><button data-del="ops" aria-label="Excluir linha">✕</button></td></tr>';}
+  function oper(){
+    return '<div class="pl-topo"><div><h3>Planilha de operações</h3><p>Uma linha por operação. Tudo calcula sozinho, e as mesmas operações aparecem no Diário. <b>Só as de conta Real somam no Ganho total</b> lá em cima; as Demo ficam só aqui.</p></div></div><div class="pl-mes"><button data-addop>+ Nova linha</button><button data-csvop>Baixar para Excel</button></div><div id="op-res">'+resumoOp()+'</div>'
+      +'<div class="pl-rola"><table class="op-tab"><thead><tr class="letras"><th></th>'+'ABCDEFGHIJKLM'.split('').map(function(x){return '<th>'+x+'</th>';}).join('')+'<th></th></tr><tr><th>#</th><th>Data</th><th>Horário</th><th>Ativo</th><th>Direção</th><th>Expiração</th><th>Valor R$</th><th>Payout %</th><th>Resultado</th><th>Lucro / prejuízo</th><th>Estratégia</th><th>Conta</th><th>Observações da entrada</th><th></th></tr></thead><tbody>'
+      +(D.ops.map(linhaOp).join('')||'<tr><td colspan="13">Nenhuma operação ainda.</td></tr>')+'</tbody><tfoot><tr><th></th><th colspan="8">TOTAL</th><td id="op-tot"></td><td colspan="4"></td></tr></tfoot></table></div><div id="op-per">'+periodos()+'</div>';}
   function fase(e,f){var x=e[f];return x.w+x.l+x.e;}
   function lab(){
     var comp=D.est.length?'<section class="sx-bloco"><h4>Comparação de estratégias</h4><div class="sx-rola"><table><tr><th></th><th>Backtest</th><th>Acerto</th><th>Forward</th><th>Acerto</th></tr>'+D.est.map(function(e){return '<tr><td>'+h(cod(e))+' · '+h(e.nome)+'</td><td>'+fase(e,'bt')+'</td><td>'+pc(e.bt.w,fase(e,'bt'))+'</td><td>'+fase(e,'fw')+'</td><td>'+pc(e.fw.w,fase(e,'fw'))+'</td></tr>';}).join('')+'</table></div></section>':'';
@@ -62,7 +81,14 @@
   function baixar(nome,t,tipo){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:tipo}));a.download=nome;a.click();}
   function foto(f){return new Promise(function(ok){if(!f||!f.size)return ok('');var u=URL.createObjectURL(f),i=new Image();i.onload=function(){var k=Math.min(1,800/i.width),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.6));};i.onerror=function(){ok('');};i.src=u;});}
   function montar(root){
-    function ver(){root.innerHTML=(aviso?'<div class="sx-alerta">'+h(aviso)+'</div>':'')+({diario:diario,stats:stats,lab:lab})[tela]()+'<footer class="sx-rodape"><button data-bk>Baixar backup</button><label class="sx-imp">Restaurar backup<input type="file" accept=".json" data-rs></label></footer>';}
+    function ver(){root.innerHTML=(aviso?'<div class="sx-alerta">'+h(aviso)+'</div>':'')+({oper:oper,diario:diario,stats:stats,lab:lab})[tela]()+'<footer class="sx-rodape"><button data-bk>Baixar backup</button><label class="sx-imp">Restaurar backup<input type="file" accept=".json" data-rs></label></footer>';if(tela==='oper')atualizaOp();}
+    function atualizaOp(){var el=root.querySelector('#op-res');if(!el)return;el.innerHTML=resumoOp();root.querySelector('#op-per').innerHTML=periodos();var t=root.querySelector('#op-tot'),v=D.ops.reduce(function(s,o){return s+lucro(o);},0);t.textContent=rs(v);t.className=v<0?'p':'g';}
+    root.addEventListener('change',function(ev){var e=ev.target,tr=e.closest('tr[data-id]');if(tela!=='oper'||!e.dataset.c||!tr)return;var o=D.ops.find(function(x){return x.id===tr.dataset.id;});o[e.dataset.c]=e.type==='time'||e.type==='date'||e.tagName==='SELECT'||e.dataset.c==='porque'||e.dataset.c==='ativo'||e.dataset.c==='expira'?e.value:String(n(e.value)||'');if(e.dataset.c==='ativo')o.ativo=e.value.toUpperCase();if(!salvar())return ver();var v=lucro(o);tr.className=v>0?'ganho':v<0?'perda':'';tr.querySelector('.lc').textContent=rs(v);atualizaOp();});
+    root.addEventListener('keydown',function(ev){var e=ev.target;if(ev.key!=='Enter'||tela!=='oper'||!e.dataset.c)return;ev.preventDefault();var p=e.closest('tr').nextElementSibling;if(p)p.querySelector('[data-c="'+e.dataset.c+'"]').focus();else e.blur();});
+    root.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b||tela!=='oper')return;
+      if(b.hasAttribute('data-addop')){var u=D.ops[D.ops.length-1]||{},hoje=new Date(Date.now()-new Date().getTimezoneOffset()*6e4);D.seq++;D.ops.push({id:id(),cod:'OP-'+('00'+D.seq).slice(-3),data:hoje.toISOString().slice(0,10),hora:hoje.toISOString().slice(11,16),ativo:u.ativo||'EUR/USD',dir:u.dir||'CALL',expira:u.expira||'5 min',valor:u.valor||'10',payout:u.payout||'80',res:'Empate',est:u.est||'Sem estratégia',conta:u.conta||'Demo',porque:'',custo:'',img:[]});salvar();ver();var ls=root.querySelectorAll('.op-tab tbody tr');ls[ls.length-1].scrollIntoView({block:'center'});}
+      else if(b.hasAttribute('data-csvop')){var cab=[].map.call(root.querySelectorAll('.op-tab thead tr:last-child th'),function(x){return x.textContent;}).slice(0,13);var ln=D.ops.map(function(o,i){return [i+1,brd(o.data),o.hora,o.ativo,o.dir,o.expira,o.valor,o.payout,{Positivo:'Vitória',Negativo:'Derrota',Empate:'Empate'}[o.res],String(lucro(o).toFixed(2)).replace('.',','),o.est,o.conta==='Real'?'Real':'Demo',/^[=+\-@]/.test(o.porque||'')?"'"+o.porque:o.porque||''];});baixar('planilha-operacoes.csv','\ufeff'+[cab].concat(ln).map(function(r){return r.map(function(c){return '"'+String(c==null?'':c).replace(/"/g,'""')+'"';}).join(';');}).join('\r\n'),'text/csv;charset=utf-8');}
+    });
     root.addEventListener('submit',function(ev){ev.preventDefault();var f=ev.target,v=Object.fromEntries(new FormData(f));
       if(f.dataset.f==='op')Promise.all([0,1,2].map(function(i){return foto(f.elements['img'+i].files[0]);})).then(function(img){delete v.img0;delete v.img1;delete v.img2;v.id=id();v.cod='OP-'+('00'+(++D.seq)).slice(-3);v.img=img.filter(Boolean);D.ops.push(v);if(salvar())ver();else{var a=document.createElement('div');a.className='sx-alerta';a.textContent=aviso;f.prepend(a);}});
       else if(f.dataset.f==='est'){v.id=id();v.cod='ST-'+('00'+(D.est.reduce(function(m,e){return Math.max(m,+e.cod.slice(3));},0)+1)).slice(-3);v.ver='1.0';v.bt={w:0,l:0,e:0};v.fw={w:0,l:0,e:0};v.rob=[];D.est.push(v);salvar();ver();}
@@ -84,12 +110,12 @@
     var menu=document.getElementById('sx-menu'),on=menu.querySelector('.on');if(!on||on.dataset.s!=='binarias')return;
     ler();
     var barra=document.createElement('nav');barra.className='ft-barra pq-barra';
-    barra.innerHTML=[['plano','📅','Planilha de dias','Meta, feito e somatório'],['diario','📓','Diário de operações','O que fez e por quê'],['stats','📊','Planilha estatística','Números e comparações'],['lab','🧪','Laboratório de testes','Estratégias à prova'],['ferr','🧰','Ferramentas','Planilha diária, gráfico, horas, notas']].map(function(f){return '<button data-pq="'+f[0]+'" class="'+(f[0]===tela?'on':'')+'"><i>'+f[1]+'</i><b>'+f[2]+'</b><small>'+f[3]+'</small></button>';}).join('');
+    barra.innerHTML=[['oper','📒','Planilha de operações','Todas as operações e cálculos'],['plano','📅','Planilha de dias','Meta, feito e somatório'],['diario','📓','Diário de operações','O que fez e por quê'],['stats','📊','Planilha estatística','Números e comparações'],['lab','🧪','Laboratório de testes','Estratégias à prova'],['ferr','🧰','Ferramentas','Planilha diária, gráfico, horas, notas']].map(function(f){return '<button data-pq="'+f[0]+'" class="'+(f[0]===tela?'on':'')+'"><i>'+f[1]+'</i><b>'+f[2]+'</b><small>'+f[3]+'</small></button>';}).join('');
     barra.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;tela=b.dataset.pq;window.renderSistemasPage();document.querySelector('.pq-barra').scrollIntoView({block:'start'});});
     menu.after(barra);
     if(tela==='ferr')return;
     var ft=document.querySelector('.ft-barra:not(.pq-barra)');if(ft)ft.remove();
-    var novo=document.createElement('div');novo.id='sx';novo.className=tela==='plano'?'pl':'pq';document.getElementById('sx').replaceWith(novo);
+    var novo=document.createElement('div');novo.id='sx';novo.className=tela==='plano'?'pl':tela==='oper'?'pl pq':'pq';document.getElementById('sx').replaceWith(novo);
     if(tela==='plano')window.montarPlano(novo);else montar(novo);
   };
 })();

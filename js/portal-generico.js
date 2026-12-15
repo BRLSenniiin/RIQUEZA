@@ -20,6 +20,7 @@ function montarPagina(id) {
 
 
 function renderPortalPage(p) {
+  if (p.id === 'sistemas') { renderSistemasPage(); return; }         // página feita em JS: js/sistemas.js
   if (p.id === 'estrategia') { renderEstrategiaPage(); return; }   // página feita em JS: js/central-estrategia.js
   if (PAGINAS[p.id]) { montarPagina(p.id); return; }              // portais com abas: pasta paginas/<id>/
 

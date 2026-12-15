@@ -156,3 +156,20 @@
   #portal-page-content #sx-menu,#portal-page-content .ft-barra{scroll-margin-top:calc(var(--gt-alt,60px) + var(--gt-topo,0px) + 10px)}}
 @media (min-width:769px){body.sb-collapsed #sx-total .gt-linha{padding-left:160px}}
 .gt-painel td:not(:first-child){white-space:nowrap}
+
+/* planilha de operações (js/sistemas-pesquisa.js) */
+#sx.pl.pq .op-tab{min-width:1180px}#sx.pl.pq .op-tab td input,#sx.pl.pq .op-tab td select{width:100%;min-width:70px;border:0;background:transparent;border-radius:0;padding:6px 3px;font:13px 'Space Mono',monospace;color:var(--cream);text-align:left}
+#sx.pl.pq .op-tab td select option{background:#131108}#sx.pl.pq .op-tab input[type=date]{min-width:128px}#sx.pl.pq .op-tab input[type=time]{min-width:84px}
+#sx.pl.pq .op-tab td input[data-c=ativo]{min-width:84px}#sx.pl.pq .op-tab td input[data-c=valor],#sx.pl.pq .op-tab td input[data-c=payout]{min-width:56px;width:62px}#sx.pl.pq .op-tab td input[data-c=porque]{min-width:200px}
+#sx.pl.pq .op-tab .lc{font-weight:700;text-align:right}.pq .ganho .lc{color:#6fe3bd}.pq .perda .lc{color:#ff8d7e}
+#sx.pl.pq .op-tab tr>*{display:table-cell!important}#sx.pl.pq .op-tab thead tr:last-child th:nth-child(2){position:static}
+#sx.pl.pq .op-tab .dt{position:static}#op-res{margin:18px 0}.sx-kpi b.g{color:var(--g)}.sx-kpi b.p{color:var(--p)}.sx-kpi b{font-size:22px}
+#sx.pl.pq tfoot td{font-family:'Space Mono',monospace}.pq #op-tot{text-align:right}.op-per{margin-top:26px}#op-per .sx-bloco{padding:16px 20px}
+@media (max-width:768px){#sx.pl.pq .op-tab{min-width:1080px}}
+#sx.pl.pq .pl-rola{width:100%;max-width:100%;contain:inline-size}
+@media (max-width:768px){#sx.pl.pq .pl-rola{max-width:calc(100vw - 32px)}}
+#sx.pq .sx-kpi{min-width:0}#sx.pq .sx-kpi b{white-space:normal;overflow-wrap:anywhere;font-size:20px}
+@media (min-width:1101px){.ft-barra.pq-barra{grid-template-columns:repeat(6,1fr)}}
+#sx.pl.pq .op-tab{min-width:1060px}#sx.pl.pq .op-tab td select[data-c=res]{min-width:92px}#sx.pl.pq .op-tab td select[data-c=est]{min-width:104px}#sx.pl.pq .op-tab td select[data-c=dir]{min-width:74px}
+#sx.pl.pq .op-tab td input[data-c=porque]{min-width:170px}#sx.pl.pq .op-tab td input[data-c=hora]{min-width:80px}
+.gt-item small{color:#c2a15c;border:1px solid #4a4433;border-radius:6px;padding:2px 8px;font-size:11px}

@@ -34,6 +34,7 @@ const PARTE_MENU_LATERAL = `  <!-- ══ BARRA SUPERIOR / FUNDO DA GAVETA (menu
 
       <div class="sb-section-label">Estratégia</div>
       <a class="sb-link" data-portal="estrategia" onclick="openPortalPage('estrategia')"><span class="sb-emoji">📓</span> Central de Estratégia</a>
+      <a class="sb-link" data-portal="sistemas" onclick="openPortalPage('sistemas')"><span class="sb-emoji">🧪</span> Sistemas</a>
 
       <div class="sb-section-label">Finanças</div>
       <a class="sb-link" data-portal="financas" onclick="openPortalPage('financas')"><span class="sb-emoji">💰</span> Finanças Pessoais</a>
