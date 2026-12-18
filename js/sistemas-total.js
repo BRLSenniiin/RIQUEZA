@@ -56,6 +56,6 @@
   window.renderSistemasPage=function(){
     anterior();
     var antiga=document.getElementById('sx-total');if(antiga)antiga.remove();
-    montar([].map.call(document.querySelectorAll('#sx-menu button'),function(b){return [b.dataset.s,b.querySelector('b').textContent];}));
+    montar([].map.call(document.querySelectorAll('#sx-menu button[data-s]:not([data-sg])'),function(b){return [b.dataset.s,b.querySelector('b').textContent];}));
   };
 })();

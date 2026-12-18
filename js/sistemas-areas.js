@@ -40,8 +40,11 @@
     return base;
   }
   var atual='binarias', abas={};
+  document.addEventListener('click',function(ev){var m=document.getElementById('sx-menu'); if(m&&m.classList.contains('aberto')&&!m.contains(ev.target)){m.classList.remove('aberto'); var t=m.querySelector('.sx-sel'); if(t) t.setAttribute('aria-expanded','false');}});
+  document.addEventListener('keydown',function(ev){var m=document.getElementById('sx-menu'); if(ev.key==='Escape'&&m&&m.classList.contains('aberto')){m.classList.remove('aberto'); var t=m.querySelector('.sx-sel'); if(t){t.setAttribute('aria-expanded','false'); t.focus();}}});
+  var FERR=[{id:'planilhas',i:'📒',nome:'Planilhas',cor:'#2fa37c',sg:1},{id:'estudos',i:'🧠',nome:'Bloco de estudos',cor:'#8a7bd9',sg:1},{id:'clockify',i:'⏱️',nome:'Clockify',cor:'#4c8dff',sg:1}];
   function montar(root,s){
-    var KEY='sis:area:'+s.id+':v1', pode=true, aviso='', D={testes:[],reg:[]}, aba=abas[s.id]||'lab';
+    var KEY='sis:area:'+s.id+':v1', pode=true, aviso='', D={testes:[],reg:[]}, aba=abas[s.id]||(s.id==='marketplaces'?'analise':'lab');
     try{var bruto=localStorage.getItem(KEY); if(bruto){var x=JSON.parse(bruto); if(!Array.isArray(x.testes)||!Array.isArray(x.reg)) throw 0; D=x;}}catch(e){pode=false; aviso='Não consegui ler os dados salvos. Nada será gravado por cima deles.';}
     function salvar(){if(!pode) return; try{localStorage.setItem(KEY,JSON.stringify(D)); aviso='';}catch(e){aviso='O navegador não gravou a última mudança. Exporte um backup.';}}
     function campo(c){return '<label><span>'+c.r+'</span>'+(c.t==='l'?'<select name="'+c.k+'">'+c.o.map(function(o){return '<option>'+o+'</option>';}).join('')+'</select>':'<input name="'+c.k+'" '+(c.t==='n'?'type="number" step="any" min="0"':'')+(c.k==='nome'?' required':'')+'>')+'</label>';}
@@ -63,9 +66,12 @@
     }
     function ver(){
       var P=[['lab',s.lab,'Testar antes'],['diario',s.dia,'Registrar o que houve'],['stats','Planilha estatística','Ler os números']];
+      if(s.id==='marketplaces') P.unshift(['analise','Análise de produto','Vale a pena focar?'],['preco','Precificação','Qual preço cobrar?']);
       root.innerHTML=(aviso?'<div class="sx-alerta">'+aviso+'</div>':'')+'<header class="sx-topo"><span>Sistema da Central</span><h3>'+h(s.nome)+'</h3><p>'+h(s.obj)+'</p>'+(s.regras?'<p class="sx-leve">Suas regras na Central: '+h(s.regras)+'</p>':'')+'</header><nav class="sx-passos">'
-        +P.map(function(p,i){return '<button data-aba="'+p[0]+'" class="'+(aba===p[0]?'on':'')+'"><i>'+(i+1)+'</i><b>'+p[1]+'</b><small>'+p[2]+'</small></button>';}).join('')+'</nav>'+(aba==='lab'?lab():aba==='diario'?diario():stats())
-        +'<footer class="sx-rodape"><button data-exp>Exportar backup</button><label class="sx-imp">Importar backup<input type="file" accept=".json" data-imp></label></footer>';
+        +P.map(function(p,i){return '<button data-aba="'+p[0]+'" class="'+(aba===p[0]?'on':'')+'"><i>'+(i+1)+'</i><b>'+p[1]+'</b><small>'+p[2]+'</small></button>';}).join('')+'</nav>'+(aba==='analise'?'<div id="an-box"></div>':aba==='preco'?'<div id="pr-box"></div>':aba==='lab'?lab():aba==='diario'?diario():stats())
+        +(aba==='analise'||aba==='preco'?'':'<footer class="sx-rodape"><button data-exp>Exportar backup</button><label class="sx-imp">Importar backup<input type="file" accept=".json" data-imp></label></footer>');
+      var anb=root.querySelector('#an-box'); if(anb&&window.sisAnalise) window.sisAnalise(anb);
+      var prb=root.querySelector('#pr-box'); if(prb&&window.sisPreco) window.sisPreco(prb);
     }
     root.addEventListener('submit',function(ev){
       ev.preventDefault(); var v=Object.fromEntries(new FormData(ev.target)); v.id=Date.now().toString(36);
@@ -100,10 +106,11 @@
   window.renderSistemasPage=function(){
     binarias();
     var root=document.getElementById('sx'), lista=todos(), menu=document.createElement('nav'); menu.id='sx-menu';
-    menu.innerHTML=[{id:'binarias',i:'📊',nome:'Opções binárias e mercado financeiro',cor:'#c04030'}].concat(lista).map(function(s){return '<button data-s="'+h(s.id)+'" class="'+(s.id===atual?'on':'')+'" style="--c:'+s.cor+'"><i>'+s.i+'</i><b>'+h(s.nome)+'</b></button>';}).join('');
+    var TODOS=[{id:'binarias',i:'📊',nome:'Opções binárias e mercado financeiro',cor:'#c04030'}].concat(lista).concat(FERR), cur=TODOS.find(function(s){return s.id===atual;})||TODOS[0];
+    menu.innerHTML='<button class="sx-sel" type="button" aria-haspopup="true" aria-expanded="false" style="--c:'+cur.cor+'"><i>'+cur.i+'</i><span><small>Sistema</small><b>'+h(cur.nome)+'</b></span><em>▾</em></button><div class="sx-lista">'+TODOS.map(function(s){return '<button data-s="'+h(s.id)+'"'+(s.sg?' data-sg="1"':'')+' class="'+(s.id===atual?'on':'')+'" style="--c:'+s.cor+'"><i>'+s.i+'</i><b>'+h(s.nome)+'</b></button>';}).join('')+'</div>';
     root.parentNode.insertBefore(menu,root);
-    menu.addEventListener('click',function(ev){var b=ev.target.closest('button'); if(!b) return; atual=b.dataset.s; window.renderSistemasPage(); document.getElementById('sx-menu').scrollIntoView({block:'start'});});
+    menu.addEventListener('click',function(ev){var b=ev.target.closest('button'); if(!b) return; if(!b.dataset.s){var ab=menu.classList.toggle('aberto'); b.setAttribute('aria-expanded',ab); return;} atual=b.dataset.s; window.renderSistemasPage(); document.getElementById('sx-menu').scrollIntoView({block:'start'});});
     var s=lista.find(function(y){return y.id===atual;});
-    if(s){var novo=document.createElement('div'); novo.id='sx'; root.replaceWith(novo); montar(novo,s);} else atual='binarias';
+    if(s){var novo=document.createElement('div'); novo.id='sx'; root.replaceWith(novo); montar(novo,s);} else if(!FERR.some(function(y){return y.id===atual;})) atual='binarias';
   };
 })();

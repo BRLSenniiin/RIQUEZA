@@ -2,7 +2,7 @@
 // Dados próprios em 'sis:binarias:dias:v1'. As operações do diário antigo entram somadas no dia (só leitura).
 (function(){
   var KEY='sis:binarias:dias:v1', antigo=false, mes=null, D, pode, aviso='';
-  var SUB={binarias:'Planilha diária de ganhos e perdas',marketplaces:'Vendas, custos e margem',marketing:'Campanhas e retorno',investimentos:'Aportes e concentração',afiliados:'Divulgações e comissões',conteudo:'Publicações e alcance'};
+  var SUB={binarias:'Operações, dias, diário e estatística',planilhas:'Ganhos e perdas por dia, operações simuladas',estudos:'Padrões e comportamentos do gráfico',clockify:'Horas de estudo',marketplaces:'Vendas, custos e margem',marketing:'Campanhas e retorno',investimentos:'Aportes e concentração',afiliados:'Divulgações e comissões',conteudo:'Publicações e alcance'};
   var SEM=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
   function jl(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
   function ler(){
@@ -87,8 +87,8 @@
   window.renderSistemasPage=function(){
     anterior();
     var menu=document.getElementById('sx-menu');
-    menu.querySelectorAll('button').forEach(function(b){var s=document.createElement('small'); s.textContent=SUB[b.dataset.s]||'Seu sistema da Central'; b.appendChild(s);});
-    var on=menu.querySelector('.on'); if(!on||on.dataset.s!=='binarias'){antigo=false; return;}
+    menu.querySelectorAll('button[data-s]').forEach(function(b){var s=document.createElement('small'); s.textContent=SUB[b.dataset.s]||'Seu sistema da Central'; b.appendChild(s);});
+    var on=menu.querySelector('.on'); if(!on||(on.dataset.s!=='binarias'&&on.dataset.s!=='planilhas')){antigo=false; return;}
     var root=document.getElementById('sx');
     if(antigo){var v=document.createElement('button'); v.textContent='← Voltar à planilha'; v.onclick=function(){antigo=false; window.renderSistemasPage();}; root.prepend(v); return;}
     var novo=document.createElement('div'); novo.id='sx'; novo.className='pl'; root.replaceWith(novo); montar(novo);
